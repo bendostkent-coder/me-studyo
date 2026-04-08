@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meç Studio | Geleceği Kodluyoruz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #00d2ff;
+            --secondary-color: #3a7bd5;
+            --dark-bg: #0f172a;
+            --card-bg: #1e293b;
+            --text-light: #f8fafc;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* Navigasyon */
+        header {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 20px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: 0.5s;
+            z-index: 1000;
+        }
+
+        header.scrolled {
+            background: rgba(15, 23, 42, 0.95);
+            padding: 10px 10%;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .logo { font-weight: 700; font-size: 1.5rem; color: var(--primary-color); }
+
+        nav ul { display: flex; list-style: none; }
+        nav ul li { margin-left: 30px; }
+        nav ul li a { 
+            text-decoration: none; color: #fff; font-weight: 400;
+            transition: 0.3s;
+        }
+        nav ul li a:hover { color: var(--primary-color); }
+
+        /* Hero Bölümü */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(45deg, #0f172a, #1e293b);
+            padding: 0 20px;
+        }
+
+        .hero h1 { font-size: 3.5rem; margin-bottom: 10px; }
+        .hero p { font-size: 1.2rem; color: #94a3b8; max-width: 600px; }
+
+        .btn {
+            margin-top: 30px;
+            padding: 12px 30px;
+            background: var(--primary-color);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .btn:hover { transform: scale(1.05); box-shadow: 0 0 20px var(--primary-color); }
+
+        /* Modallar */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(15, 23, 42, 0.98);
+            padding: 50px 10%;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid var(--primary-color);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .close-btn {
+            float: right;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--primary-color);
+        }
+
+        /* İçerik Bölümleri */
+        section { padding: 100px 10%; }
+        .section-title { text-align: center; margin-bottom: 50px; font-size: 2.5rem; color: var(--primary-color); }
+
+        .blog-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .blog-card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 15px;
+            transition: 0.4s;
+            opacity: 0;
+            transform: translateY(30px);
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .blog-card.active { opacity: 1; transform: translateY(0); }
+        .blog-card h3 { margin-bottom: 10px; color: var(--primary-color); }
+
+        /* Form Stilleri */
+        form label { display: block; margin-top: 15px; font-size: 0.85rem; color: var(--primary-color); }
+        input, textarea {
+            width: 100%; padding: 12px; margin: 8px 0;
+            background: #0f172a; border: 1px solid #334155;
+            color: white; border-radius: 8px; font-family: inherit;
+        }
+    </style>
+</head>
+<body>
+
+    <header id="navbar">
+        <div class="logo">MEÇ STUDIO</div>
+        <nav>
+            <ul>
+                <li><a href="#home">Ana Sayfa</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="javascript:void(0)" onclick="openModal('aboutModal')">Hakkımızda</a></li>
+                <li><a href="javascript:void(0)" onclick="openModal('contactModal')">İletişim</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>Meç Studio'ya Hoş Geldiniz</h1>
+        <p>Çeşitli kod dilleri ile oyun, site ve yazılım geliştirerek vatanımıza yararlı olmaya çalışıyoruz.</p>
+        <button class="btn" onclick="openModal('projectModal')">Projeleri Gör</button>
+    </section>
+
+    <div id="projectModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('projectModal')">&times;</span>
+            <h2>Projelerimiz</h2>
+            <hr style="margin: 20px 0; border: 0.5px solid #334155;">
+            <div class="project-info">
+                <h3>Her Hafta Yeni Bir Şehit Analım</h3>
+                <p>Bu proje bir Teknofest projesi olduğu için detayları şimdilik gizlidir.</p><br>
+                <h3>Yer Altı Mirası</h3>
+                <p>Unreal Engine kullanılarak geliştirilen bu hikayeli oyun, şu an seslendirme aşamasındadır. Yakında 1. sezonu ile yayınlanacak!</p><br>
+                <h3>Time To Gas</h3>
+                <p>Unity ile geliştirilen bir araba oyunudur. Beta sürecinde çalışmaları sona ermiştir.</p><br>
+                <h3>Meç AI</h3>
+                <p>Meç Studio'nun en başarılı projesi! Detaylara blog kısmından ulaşabilirsiniz.</p><br>
+                <h3>İshal Royal</h3>
+                <p>Bir sınıfa özel olarak planlanmış ancak tamamlanamamış bir deneme projesidir.</p><br>
+                <h3>Meç Studio Web Sitesi</h3>
+                <p>Şu an içinde bulunduğunuz resmi web sitemiz.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="aboutModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('aboutModal')">&times;</span>
+            <h2>Hakkımızda</h2>
+            <hr style="margin: 20px 0; border: 0.5px solid #334155;">
+            <p>Meç Studio, teknolojiye meraklı genç bir girişimci tarafından kurulmuştur. Temel amacımız, yazılım dünyasında kendimizi geliştirirken aynı zamanda vatanımıza yararlı dijital çözümler üretmektir.</p>
+            <p style="margin-top: 15px;"><strong>Ekibimiz:</strong> Şu an için projelerin tüm yazılım, tasarım ve geliştirme süreçleri 1 kişi tarafından yürütülmektedir.</p>
+        </div>
+    </div>
+
+    <div id="contactModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('contactModal')">&times;</span>
+            <h2>İletişim</h2>
+            <hr style="margin: 20px 0; border: 0.5px solid #334155;">
+            <p>Mesajınız doğrudan <strong>mecin126@gmail.com</strong> adresine iletilecektir.</p>
+            
+            <form action="https://formspree.io/f/xjgplnkp" method="POST">
+                <label>Adınız Soyadınız:</label>
+                <input type="text" name="ad_soyad" placeholder="Adınız" required>
+                
+                <label>E-posta Adresiniz:</label>
+                <input type="email" name="_replyto" placeholder="E-posta" required>
+                
+                <label>Mesajınız:</label>
+                <textarea name="mesaj" rows="5" placeholder="Mesajınız..." required></textarea>
+                
+                <input type="hidden" name="_subject" value="Meç Studio Sitesinden Yeni Mesaj!">
+                <button type="submit" class="btn" style="width: 100%;">Mesajı Gönder</button>
+            </form>
+        </div>
+    </div>
+
+    <section id="blog">
+        <h2 class="section-title">Blog Yazıları</h2>
+        <div class="blog-container" id="blog-list">
+            <div class="blog-card">
+                <h3>Oyun Geliştirme Süreçleri</h3>
+                <p>Oyunlarımızı Unreal Engine ve Unity üzerinden geliştiriyoruz. Ücretsiz assetleri kendi emeğimizle birleştirerek hikayeli oyunlar seviyesine ulaştık. Hatta kendi dublaj ekibimizle seslendirmeler yapıyoruz!</p>
+            </div>
+            <div class="blog-card">
+                <h3>Site Geliştirme</h3>
+                <p>Web sitelerimizi HTML, CSS ve JavaScript kullanarak modern ve kullanıcı dostu arayüzlerle inşa ediyoruz.</p>
+            </div>
+            <div class="blog-card">
+                <h3>Meç AI</h3>
+                <p>Meç Studio'nun yapay zeka projesi. Çok yakında sizlerle buluşacak, takipte kalın!</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Modal Aç/Kapat
+        function openModal(id) {
+            document.getElementById(id).style.display = "block";
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).style.display = "none";
+            document.body.style.overflow = "auto";
+        }
+
+        // Header Efekti
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Blog Kartları Animasyonu
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.2 });
+
+        document.querySelectorAll('.blog-card').forEach(card => observer.observe(card));
+    </script>
+</body>
+</html> 
